@@ -42,7 +42,7 @@ R="$PWD/system/fs_tree/system"
 chmod 755 "$R/bin/bootstrap/linker64" "$R/bin/secilc"
 
 compile_sepolicy() {
-    local args=("$S/plat_sepolicy.cil" -m -M true -G -N -c 30 "$S/mapping/$vers.cil" -o "$2" -f /dev/null)
+    local args=("$S/plat_sepolicy.cil" -m -M true -G -N -O -c 30 "$S/mapping/$vers.cil" -o "$2" -f /dev/null)
     local f
     for f in "$S/mapping/$vers.compat.cil" "$E/system_ext_sepolicy.cil" "$E/mapping/$vers.cil" \
         "$E/mapping/$vers.compat.cil" "$P/product_sepolicy.cil" "$P/mapping/$vers.cil"; do
