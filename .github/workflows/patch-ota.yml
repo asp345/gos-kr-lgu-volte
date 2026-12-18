@@ -103,8 +103,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # The changelog entry naming a security preview build (2026121601) is the regular release made with it (2026121600).
           gh release create "$VERSION" "$RUNNER_TEMP/$DEVICE-ota_update-$VERSION.zip" \
             --title "$DEVICE $VERSION" \
             --notes "GrapheneOS $VERSION for $DEVICE with the LG U+ VoLTE patch, without Updater, re-signed with custom AVB and OTA keys.
 
-          Verify provenance: \`gh attestation verify $DEVICE-ota_update-$VERSION.zip -R $GITHUB_REPOSITORY\`"
+          Verify provenance: \`gh attestation verify $DEVICE-ota_update-$VERSION.zip -R $GITHUB_REPOSITORY\`
+
+          Upstream changelog: https://grapheneos.org/releases#${VERSION:0:8}00"
